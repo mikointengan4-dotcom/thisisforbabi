@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #fff0f5, #ffeef2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      max-width: 420px;
+      width: 90%;
+      position: relative;
+    }
+
+    .husky {
+      font-size: 80px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      color: #ff5e8e;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 100px;
+    }
+
+    .yes {
+      background: #ff5e8e;
+      color: white;
+      border: none;
+      padding: 18px 50px;
+      font-size: 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .yes:hover {
+      transform: scale(1.08);
+    }
+
+    .no {
+      position: absolute;
+      background: transparent;
+      border: 1px solid #ccc;
+      color: #999;
+      padding: 6px 14px;
+      font-size: 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: left 0.15s ease, top 0.15s ease;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ffb6c1;
+      font-size: 18px;
+      animation: float 6s infinite ease-in;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0.6; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      font-size: 22px;
+      color: #ff5e8e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="husky">🐺</div>
+    <h1>Will you be my Valentine?</h1>
+    <p>I promise love, laughs, and a lifetime of cute moments 💕</p>
+
+    <div class="buttons" id="buttonArea">
+      <button class="yes" onclick="yesClicked()">YES 💖</button>
+      <button class="no" id="noBtn">no</button>
+    </div>
+
+    <div class="message" id="message">
+      YAY!! 💞 I knew you’d say yes 🥰🐾
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "♡";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      heart.style.fontSize = (14 + Math.random() * 10) + "px";
+      document.body.appendChild(heart);
+    }
+
+    const noBtn = document.getElementById("noBtn");
+    const area = document.getElementById("buttonArea");
+
+    // Initial position
+    noBtn.style.left = "240px";
+    noBtn.style.top = "60px";
+
+    area.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+      );
+
+      if (distance < 80) {
+        const maxX = area.clientWidth - noBtn.offsetWidth;
+        const maxY = area.clientHeight - noBtn.offsetHeight;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+      }
+    });
+
+    function yesClicked() {
+      document.getElementById("message").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
